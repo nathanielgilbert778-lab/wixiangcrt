@@ -1,0 +1,149 @@
+<!doctype html>
+
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Website Satu Halaman — Template</title>
+  <meta name="description" content="Template website responsive satu halaman. Siap pakai dan mudah dimodifikasi." />
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#06b6d4;--muted:#94a3b8;--glass: rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;color:#e6eef6;background:linear-gradient(180deg,#071029 0%, #081426 60%)}
+    header{backdrop-filter: blur(6px);position:sticky;top:0;z-index:40;background:linear-gradient(180deg, rgba(8,18,36,0.6), rgba(8,18,36,0.35));border-bottom:1px solid rgba(255,255,255,0.03)}
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+    nav{display:flex;gap:20px;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:12px;align-items:center;font-weight:700}
+    .logo{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--accent), #7c3aed);display:flex;align-items:center;justify-content:center;color:#042029;font-weight:800}
+    ul.menu{list-style:none;margin:0;padding:0;display:flex;gap:18px}
+    ul.menu a{color:var(--muted);text-decoration:none;font-weight:600}
+    .cta{background:linear-gradient(90deg,var(--accent),#7c3aed);padding:10px 14px;border-radius:10px;color:#021019;text-decoration:none;font-weight:700}/* Hero */
+.hero{padding:80px 0;display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:center}
+.hero h1{font-size:2.1rem;margin:0 0 12px}
+.lead{color:var(--muted);line-height:1.6;margin-bottom:20px}
+.features{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:var(--card);padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+
+/* Form */
+form{display:flex;flex-direction:column;gap:10px}
+input,textarea{background:var(--glass);border:1px solid rgba(255,255,255,0.04);padding:10px;border-radius:8px;color:#e6eef6;outline:none}
+input:focus,textarea:focus{box-shadow:0 4px 18px rgba(6,182,212,0.08);border-color:var(--accent)}
+button{border:none;padding:10px 14px;border-radius:10px;font-weight:700;background:linear-gradient(90deg,var(--accent),#7c3aed);cursor:pointer}
+
+/* Sections */
+section{padding:60px 0}
+h2{margin:0 0 12px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+footer{padding:28px 0;color:var(--muted);border-top:1px solid rgba(255,255,255,0.03)}
+
+/* Responsive */
+@media (max-width:980px){.hero{grid-template-columns:1fr;}.grid-3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.grid-3{grid-template-columns:1fr}header .container{padding:16px}.hero{padding:40px 0}}
+
+/* small helpers */
+.muted{color:var(--muted)}
+.pill{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.02);font-weight:600}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">
+          <div class="logo">WL</div>
+          <div>
+            <div style="font-size:0.95rem">WebLite</div>
+            <div style="font-size:0.72rem;color:var(--muted);margin-top:2px">Template sederhana</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:18px;align-items:center">
+          <ul class="menu">
+            <li><a href="#features">Fitur</a></li>
+            <li><a href="#about">Tentang</a></li>
+            <li><a href="#contact">Kontak</a></li>
+          </ul>
+          <a class="cta" href="#contact">Hubungi</a>
+        </div>
+      </nav>
+    </div>
+  </header>  <main class="container">
+    <section class="hero" id="home">
+      <div>
+        <span class="pill">Baru — 1 halaman</span>
+        <h1>Buat website cepat & responsif</h1>
+        <p class="lead">Template ini cocok untuk portofolio, landing page produk, atau halaman informasi. Ringan, mudah diubah, dan punya form kontak sederhana.</p>
+        <div class="features" style="margin-top:18px">
+          <div class="card"><strong>Responsif</strong><div class="muted" style="font-size:0.9rem;margin-top:6px">Tampilan menyesuaikan layar</div></div>
+          <div class="card"><strong>Mudah dikustom</strong><div class="muted" style="font-size:0.9rem;margin-top:6px">Ubah teks, warna, atau tata letak</div></div>
+          <div class="card"><strong>Form Kontak</strong><div class="muted" style="font-size:0.9rem;margin-top:6px">Validasi sederhana + fallback mailto</div></div>
+          <div class="card"><strong>Performant</strong><div class="muted" style="font-size:0.9rem;margin-top:6px">Tanpa library eksternal</div></div>
+        </div>
+      </div><aside>
+    <div class="card">
+      <h3 style="margin-top:0">Hubungi kami</h3>
+      <form id="contactForm">
+        <input id="name" placeholder="Nama" required />
+        <input id="email" type="email" placeholder="Email" required />
+        <textarea id="message" placeholder="Pesan" rows="5" required></textarea>
+        <button type="submit">Kirim</button>
+        <div id="status" style="margin-top:8px;font-size:0.9rem;color:var(--muted)"></div>
+      </form>
+    </div>
+  </aside>
+</section>
+
+<section id="features">
+  <h2>Fitur utama</h2>
+  <p class="muted">Ringkasan singkat fitur yang tersedia pada template ini.</p>
+  <div class="grid-3" style="margin-top:18px">
+    <div class="card"><h3 style="margin:0 0 6px">Desain Modern</h3><p class="muted">Tata letak bersih dan fokus pada tipografi.</p></div>
+    <div class="card"><h3 style="margin:0 0 6px">SEO Friendly</h3><p class="muted">Meta dasar sudah disiapkan.</p></div>
+    <div class="card"><h3 style="margin:0 0 6px">Ringan</h3><p class="muted">Tidak memuat library besar sehingga cepat dimuat.</p></div>
+  </div>
+</section>
+
+<section id="about">
+  <h2>Tentang</h2>
+  <p class="muted">Template ini dibuat untuk membantu kamu memulai website dengan cepat. Tinggal ganti teks, gambar, dan warna sesuai kebutuhan.</p>
+</section>
+
+<section id="contact">
+  <h2>Kontak</h2>
+  <p class="muted">Atau gunakan form di atas — ini adalah fallback sederhana yang membuka email saat server tidak tersedia.</p>
+</section>
+
+  </main>  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center">
+      <div>&copy; <span id="year"></span> WebLite — Semua hak cipta.</div>
+      <div class="muted">Dibuat dengan ☕ oleh kamu</div>
+    </div>
+  </footer>  <script>
+    // Tahun otomatis
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth',block:'start'}); }
+      });
+    });
+
+    // Simple contact form handling (client-side only)
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('message').value.trim();
+      const status = document.getElementById('status');
+      if(!name || !email || !msg){ status.textContent = 'Isi semua kolom sebelum mengirim.'; return; }
+      // Jika tidak ada backend, buka mailto sebagai fallback
+      const subject = encodeURIComponent('Pesan dari situs — ' + name);
+      const body = encodeURIComponent('Nama: '+name+'\nEmail: '+email+'\n\n'+msg);
+      window.location.href = `mailto:your@email.com?subject=${subject}&body=${body}`;
+      status.textContent = 'Membuka aplikasi email...';
+    });
+  </script></body>
+</html>
